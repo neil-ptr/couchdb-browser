@@ -27,7 +27,7 @@ const LinkIcon = () => {
 const ScrollIcon = () => {
   return (
     <svg
-      className="h-4 w-4 text-primary"
+      className="h-3 w-3 text-primary"
       viewBox="0 0 24 24"
       strokeWidth="1.5"
       fill="none"

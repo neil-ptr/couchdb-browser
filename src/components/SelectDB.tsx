@@ -55,7 +55,7 @@ export default function SelectDb({ centered = false }: { centered?: boolean }) {
   return (
     <div className="relative select-none text-sm">
       <div
-        className={`surface py-1 px-2 cursor-pointer flex items-center gap-1 ${centered ? "text-center" : ""}`}
+        className={`surface text-sm py-1 px-2 cursor-pointer flex items-center gap-1 ${centered ? "text-center" : ""}`}
         onClick={() => setDropDownVisible((prev) => !prev)}
       >
         <div>

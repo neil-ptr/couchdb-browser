@@ -97,13 +97,13 @@ export default function Query() {
   return (
     <main className="w-full h-full flex flex-col">
       {/* Controls */}
-      <div className="shrink-0 p-4 border-b border-dark-secondary flex flex-col gap-3">
+      <div className="shrink-0 p-3 border-b border-dark-secondary flex flex-col gap-3">
         <div className="flex items-center gap-3 flex-wrap">
           <div className="w-72">
             <SelectDb />
           </div>
           <div className="flex items-center gap-2 ml-auto">
-            <span className="text-secondary text-xs select-none">Limit</span>
+            <span className="text-secondary text-sm select-none">Limit</span>
             <input
               className="w-16 px-2 h-8 text-sm"
               type="number"
@@ -129,7 +129,7 @@ export default function Query() {
           onChange={(e) => setQueryText(e.target.value)}
           spellCheck={false}
         />
-        {error && <div className="text-error text-xs">{error}</div>}
+        {error && <div className="text-error text-sm">{error}</div>}
       </div>
 
       {/* Results */}
@@ -154,7 +154,7 @@ export default function Query() {
         {result && !isLoading && (
           <>
             {result.warning && (
-              <div className="shrink-0 px-4 py-1.5 text-xs text-yellow-500/80 border-b border-yellow-500/10 bg-yellow-500/5">
+              <div className="shrink-0 px-4 py-1.5 text-sm text-yellow-500/80 border-b border-yellow-500/10 bg-yellow-500/5">
                 {result.warning}
               </div>
             )}
@@ -170,13 +170,13 @@ export default function Query() {
                 >
                   <thead>
                     <tr className="sticky top-0 z-10">
-                      <th className="bg-surface border-b border-r border-dark-secondary px-3 py-2 text-left font-mono text-xs font-medium text-secondary whitespace-nowrap">
+                      <th className="bg-surface border-b border-r border-dark-secondary px-3 py-2 text-left font-mono text-sm font-medium text-secondary whitespace-nowrap">
                         _id
                       </th>
                       {columns.map((col) => (
                         <th
                           key={col}
-                          className="bg-surface border-b border-r border-dark-secondary px-3 py-2 text-left font-mono text-xs font-medium text-secondary whitespace-nowrap"
+                          className="bg-surface border-b border-r border-dark-secondary px-3 py-2 text-left font-mono text-sm font-medium text-secondary whitespace-nowrap"
                           style={{ minWidth: 150 }}
                         >
                           {col}
@@ -190,7 +190,7 @@ export default function Query() {
                         key={i}
                         className="hover:bg-surface transition-colors duration-75"
                       >
-                        <td className="border-b border-r border-dark-secondary px-3 py-2 font-mono text-xs text-code max-w-[260px]">
+                        <td className="border-b border-r border-dark-secondary px-3 py-2 font-mono text-sm text-code max-w-[260px]">
                           <div className="truncate">
                             {String(doc._id ?? "")}
                           </div>
@@ -198,7 +198,7 @@ export default function Query() {
                         {columns.map((col) => (
                           <td
                             key={col}
-                            className="border-b border-r border-dark-secondary px-3 py-2 font-mono text-xs text-primary"
+                            className="border-b border-r border-dark-secondary px-3 py-2 font-mono text-sm text-primary"
                             style={{ minWidth: 150 }}
                           >
                             <div className="line-clamp-1 max-w-[260px]">
@@ -216,20 +216,20 @@ export default function Query() {
             )}
             <div className="shrink-0 px-4 py-2 border-t border-dark-secondary flex items-center gap-2">
               <Button
-                className="px-3 py-1 text-xs"
+                className="px-3 py-1 text-sm"
                 onClick={handlePrev}
                 disabled={!hasPrev || isLoading}
               >
                 Prev
               </Button>
               <Button
-                className="px-3 py-1 text-xs"
+                className="px-3 py-1 text-sm"
                 onClick={handleNext}
                 disabled={!hasNext || isLoading}
               >
                 Next
               </Button>
-              <span className="text-secondary text-xs ml-2">
+              <span className="text-secondary text-sm ml-2">
                 {result.docs.length} doc{result.docs.length !== 1 ? "s" : ""}
               </span>
             </div>

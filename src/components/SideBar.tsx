@@ -28,7 +28,7 @@ export const SideBar = () => {
           <div className="px-3 pb-2">
             <form onSubmit={handleSearch} className="flex gap-2 items-center">
               <input
-                className="w-full px-2 text-sm h-8"
+                className="w-full px-2 h-8"
                 placeholder="Go to doc by ID"
                 ref={inputRef}
               />

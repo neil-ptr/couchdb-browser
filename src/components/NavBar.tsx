@@ -38,7 +38,9 @@ export const NavBar = () => {
     <nav
       className={`h-full flex flex-col shrink-0 border-r border-dark-secondary bg-dark-primary transition-all duration-200 overflow-hidden ${collapsed ? "w-12" : "w-40"}`}
     >
-      <div className="flex items-center gap-2.5 h-12 px-3 border-b border-dark-secondary shrink-0 text-primary-color">
+      <div
+        className={`flex items-center gap-2.5 h-12 px-3 border-b border-dark-secondary shrink-0 text-primary-color ${collapsed ? "justify-center" : ""}`}
+      >
         <div className="shrink-0">
           <CouchIcon />
         </div>
@@ -54,23 +56,25 @@ export const NavBar = () => {
           const active = pathname === href;
           const linkHref = db ? `${href}?${db}` : href;
           return (
-            <Link
-              key={href}
-              href={linkHref}
-              title={collapsed ? label : undefined}
-              className={`flex items-center gap-2.5 h-11 px-3 transition-colors rounded-md w-full ${
-                active
-                  ? "text-primary-color bg-primary/10"
-                  : "text-secondary hover:text-primary hover:bg-dark-secondary"
-              }`}
-            >
-              <div className="shrink-0 scale-125">
-                <Icon />
-              </div>
-              {collapsed ? null : (
-                <span className="text-sm truncate">{label}</span>
-              )}
-            </Link>
+            <div className="px-2 pb-1" key={label}>
+              <Link
+                key={href}
+                href={linkHref}
+                title={collapsed ? label : undefined}
+                className={`flex items-center gap-2.5 h-9 px-3 transition-colors rounded-md w-full ${collapsed ? "justify-center" : ""} ${
+                  active
+                    ? "text-primary-color bg-primary/10"
+                    : "text-secondary hover:text-primary hover:bg-dark-secondary"
+                }`}
+              >
+                <div className="">
+                  <Icon />
+                </div>
+                {collapsed ? null : (
+                  <span className="text-sm truncate">{label}</span>
+                )}
+              </Link>
+            </div>
           );
         })}
       </div>
@@ -78,7 +82,7 @@ export const NavBar = () => {
       <button
         onClick={() => setCollapsed((v) => !v)}
         title={collapsed ? "Expand" : "Collapse"}
-        className="flex items-center gap-2.5 h-11 px-3 text-secondary hover:text-primary hover:bg-dark-secondary transition-colors border-t border-dark-secondary"
+        className={`flex items-center gap-2.5 h-11 px-3 text-secondary hover:text-primary hover:bg-dark-secondary transition-colors border-t border-dark-secondary ${collapsed ? "justify-center" : ""}`}
       >
         <div className="shrink-0">
           <ChevronIcon collapsed={collapsed} />

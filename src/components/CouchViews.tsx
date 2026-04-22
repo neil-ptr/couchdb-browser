@@ -64,11 +64,6 @@ export default function CouchViews() {
           placeholder="Search couch views"
           onChange={() => handleSetSearchTerm()}
         />
-        <div className="shrink">
-          <Button className="h-full px-2" onClick={() => scrollToView()}>
-            <ScrollIcon />
-          </Button>
-        </div>
       </div>
       <div className="flex-1 overflow-y-auto">
         <ViewList views={displayedViews} loading={isLoading} />
